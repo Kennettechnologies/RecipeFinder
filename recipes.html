@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E85D2D">
+    <title>All Recipes - Recipe Finder</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/recipes.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🥣</span>
+                    RecipeFinder
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+                    <li><a href="recipes.html" class="nav-link active" data-i18n="nav.recipes">Recipes</a></li>
+                    <li><a href="meal-plan.html" class="nav-link" data-i18n="nav.mealPlanner">Meal Planner</a></li>
+                    <li><a href="submit-recipe.html" class="nav-link" data-i18n="nav.submitRecipe">Submit Recipe</a></li>
+                    <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
+                </ul>
+                
+                <div class="nav-actions">
+                    <button class="btn-icon" id="searchToggle">
+                        <span>🥣</span>
+                    </button>
+                    <button class="btn-icon" id="favoritesToggle">
+                        <span>❤️💙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="recipes-page">
+        <div class="container">
+            <div class="page-header">
+                <h1>All Recipes</h1>
+                <p>Discover our complete collection of delicious recipes</p>
+            </div>
+
+            <div class="recipes-controls">
+                <div class="search-controls">
+                    <div class="search-box">
+                        <input type="text" id="recipesSearch" placeholder="Search recipes..." class="search-input">
+                        <button class="btn btn-primary search-btn">Search</button>
+                    </div>
+                </div>
+                
+                <div class="filter-controls">
+                    <select id="categoryFilter" class="filter-select">
+                        <option value="">All Categories</option>
+                        <option value="breakfast">Breakfast</option>
+                        <option value="lunch">Lunch</option>
+                        <option value="dinner">Dinner</option>
+                        <option value="dessert">Dessert</option>
+                    </select>
+                    
+                    <select id="difficultyFilter" class="filter-select">
+                        <option value="">Any Difficulty</option>
+                        <option value="easy">Easy</option>
+                        <option value="medium">Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                    
+                    <select id="timeFilter" class="filter-select">
+                        <option value="">Any Time</option>
+                        <option value="15">Under 15 min</option>
+                        <option value="30">Under 30 min</option>
+                        <option value="60">Under 1 hour</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="recipes-content">
+                <aside class="sidebar">
+                    <div class="sidebar-section">
+                        <h3>Categories</h3>
+                        <ul class="category-list">
+                            <li><a href="recipes.html" class="category-link">All Recipes</a></li>
+                            <li><a href="recipes.html?category=breakfast" class="category-link">Breakfast</a></li>
+                            <li><a href="recipes.html?category=lunch" class="category-link">Lunch</a></li>
+                            <li><a href="recipes.html?category=dinner" class="category-link">Dinner</a></li>
+                            <li><a href="recipes.html?category=dessert" class="category-link">Dessert</a></li>
+                        </ul>
+                    </div>
+                    
+                    <div class="sidebar-section">
+                        <h3>Popular Tags</h3>
+                        <div class="tags-container">
+                            <a href="recipes.html?tag=quick" class="tag">Quick</a>
+                            <a href="recipes.html?tag=healthy" class="tag">Healthy</a>
+                            <a href="recipes.html?tag=vegetarian" class="tag">Vegetarian</a>
+                            <a href="recipes.html?tag=comfort-food" class="tag">Comfort Food</a>
+                            <a href="recipes.html?tag=easy" class="tag">Easy</a>
+                        </div>
+                    </div>
+                </aside>
+
+                <div class="recipes-main">
+                    <div class="recipes-header">
+                        <h2 id="recipesCount">All Recipes</h2>
+                        <div class="sort-controls">
+                            <label for="sortSelect">Sort by:</label>
+                            <select id="sortSelect" class="sort-select">
+                                <option value="newest">Newest First</option>
+                                <option value="name-asc">Name (A-Z)</option>
+                                <option value="name-desc">Name (Z-A)</option>
+                                <option value="time-asc">Shortest Time</option>
+                                <option value="time-desc">Longest Time</option>
+                                <option value="rating">Highest Rated</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="recipe-grid" id="allRecipes">
+                        <!-- All recipes will be loaded here -->
+                    </div>
+
+                    <div class="pagination" id="pagination">
+                        <!-- Pagination will be added here -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <span class="logo-icon">🥣</span>
+                        RecipeFinder
+                    </div>
+                    <p>Discover and share amazing recipes from around the world.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="recipes.html?category=breakfast">Breakfast</a></li>
+                        <li><a href="recipes.html?category=lunch">Lunch</a></li>
+                        <li><a href="recipes.html?category=dinner">Dinner</a></li>
+                        <li><a href="recipes.html?category=dessert">Dessert</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                <ul>
+                    <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                    <li><a href="recipes.html" data-i18n="nav.recipes">Recipes</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">About</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 RecipeFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/recipes.js"></script>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => {
+                    console.log('SW registered: ', registration);
+                })
+                .catch(registrationError => {
+                    console.log('SW registration failed: ', registrationError);
+                });
+        }
+        // Initialize internationalization
+        document.addEventListener('DOMContentLoaded', function() {
+           // This will automatically run the i18n update
+            if (typeof i18n !== 'undefined') {
+                i18n.updatePage();
+            }
+        });
+    </script>
+</body>
+</html>

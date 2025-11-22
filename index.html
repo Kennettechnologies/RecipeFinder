@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E85D2D">
+    <title>Recipe Finder - Discover Delicious Recipes</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🥣</span>
+                    RecipeFinder
+                </a>
+                
+                <ul class="nav-links">
+                    <li><span><a href="index.html" class="nav-link active" data-i18n="nav.home">Home</a></li>
+                    <li><a href="recipes.html" class="nav-link" data-i18n="nav.recipes">Recipes</a></li>
+                    <li><a href="meal-plan.html" class="nav-link" data-i18n="nav.mealPlanner">Meal Planner</a></li>
+                    <li><a href="submit-recipe.html" class="nav-link" data-i18n="nav.submitRecipe">Submit Recipe</a></li>
+                    <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="btn-icon" id="searchToggle">
+                        <span>🥣</span>
+                    </button>
+                    <button class="btn-icon" id="favoritesToggle">
+                        <span>❤️💙</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container">
+            <div class="hero-content">
+                <h1 class="hero-title">Discover Amazing Recipes</h1>
+                <p class="hero-subtitle">Find your next favorite meal from our collection of delicious, tried-and-tested recipes</p>
+                
+                <div class="search-container">
+                    <div class="search-box">
+                        <input type="text" id="heroSearch" placeholder="Search recipes, ingredients, or keywords..." class="search-input">
+                        <button class="btn btn-primary search-btn">Search</button>
+                    </div>
+                    <div class="quick-filters">
+                        <button class="filter-chip active">All</button>
+                        <button class="filter-chip">Quick</button>
+                        <button class="filter-chip">Healthy</button>
+                        <button class="filter-chip">Dinner</button>
+                        <button class="filter-chip">Dessert</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Recipes -->
+    <section class="featured-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Recipes</h2>
+                <a href="recipes.html" class="btn-link">View All</a>
+            </div>
+            
+            <div class="recipe-grid" id="featuredRecipes">
+                <!-- Featured recipes will be loaded here by JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-section">
+        <div class="container">
+            <h2>Browse by Category</h2>
+            <div class="categories-grid">
+                <a href="recipes.html?category=breakfast" class="category-card">
+                    <div class="category-icon">☕</div>
+                    <h3>Breakfast</h3>
+                    <p>Start your day right</p>
+                </a>
+                <a href="recipes.html?category=lunch" class="category-card">
+                    <div class="category-icon">🥪</div>
+                    <h3>Lunch</h3>
+                    <p>Quick & delicious</p>
+                </a>
+                <a href="recipes.html?category=dinner" class="category-card">
+                    <div class="category-icon">🍝</div>
+                    <h3>Dinner</h3>
+                    <p>Family favorites</p>
+                </a>
+                <a href="recipes.html?category=dessert" class="category-card">
+                    <div class="category-icon">🍰</div>
+                    <h3>Dessert</h3>
+                    <p>Sweet treats</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <span class="logo-icon">🥣</span>
+                        RecipeFinder
+                    </div>
+                    <p>Discover and share amazing recipes from around the world.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="meal-plan.html">Meal Planner</a></li>
+                        <li><a href="submit-recipe.html">Submit Recipe</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="recipes.html?category=breakfast">Breakfast</a></li>
+                        <li><a href="recipes.html?category=lunch">Lunch</a></li>
+                        <li><a href="recipes.html?category=dinner">Dinner</a></li>
+                        <li><a href="recipes.html?category=dessert">Dessert</a></li>
+                    </ul>
+                </div>
+            </div>
+        
+            <div class="footer-bottom">
+                <p>&copy; 2025 RecipeFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/home.js"></script>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => {
+                    console.log('SW registered: ', registration);
+                })
+                .catch(registrationError => {
+                    console.log('SW registration failed: ', registrationError);
+                });
+        }
+
+        // Initialize internationalization
+        document.addEventListener('DOMContentLoaded', function() {
+           // This will automatically run the i18n update
+            if (typeof i18n !== 'undefined') {
+                i18n.updatePage();
+            }
+        });
+    </script>
+</body>
+</html>

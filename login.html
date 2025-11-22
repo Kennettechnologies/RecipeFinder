@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E85D2D">
+    <title>Login - Recipe Finder</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/auth.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🍳</span>
+                    RecipeFinder
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+                    <li><a href="recipes.html" class="nav-link" data-i18n="nav.recipes">Recipes</a></li>
+                    <li><a href="meal-plan.html" class="nav-link" data-i18n="nav.mealPlanner">Meal Planner</a></li>
+                    <li><a href="submit-recipe.html" class="nav-link" data-i18n="nav.submitRecipe">Submit Recipe</a></li>
+                    <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-outline" id="loginBtn">Login</a>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="user-avatar" id="userAvatar">👤</button>
+                        <span id="userName">User</span>
+                        <div class="user-dropdown">
+                            <a href="profile.html" class="dropdown-item">Profile</a>
+                            <a href="meal-plan.html" class="dropdown-item">Meal Planner</a>
+                            <a href="my-recipes.html" class="dropdown-item">My Recipes</a>
+                            <button class="dropdown-item" id="logoutBtn">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="auth-page">
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-tabs">
+                    <button class="auth-tab active" data-tab="login">Login</button>
+                    <button class="auth-tab" data-tab="register">Register</button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="loginForm" class="auth-form active">
+                    <h1 data-i18n="auth.welcomeBack">Welcome Back</h1>
+                    <p class="auth-subtitle" data-i18n="auth.signIn">Sign in to your account</p>
+    
+                    <div class="form-group">
+                        <label for="loginEmail" data-i18n="auth.email">Email</label>
+                        <input type="email" id="loginEmail" required data-i18n-placeholder="auth.emailPlaceholder">
+                    </div>
+    
+                    <div class="form-group">
+                        <label for="loginPassword" data-i18n="auth.password">Password</label>
+                        <input type="password" id="loginPassword" required data-i18n-placeholder="auth.passwordPlaceholder">
+                    </div>
+    
+                    <button type="submit" class="btn btn-primary btn-full" data-i18n="auth.signIn">Sign In</button>
+                </form>
+
+                <!-- Register Form -->
+                <form id="registerForm" class="auth-form">
+                    <h1>Create Account</h1>
+                    <p class="auth-subtitle">Join our cooking community</p>
+                    
+                    <div class="form-group">
+                        <label for="registerName">Full Name</label>
+                        <input type="text" id="registerName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerUsername">Username</label>
+                        <input type="text" id="registerUsername" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerEmail">Email</label>
+                        <input type="email" id="registerEmail" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerPassword">Password</label>
+                        <input type="password" id="registerPassword" required minlength="6">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="registerAvatar">Choose Avatar</label>
+                        <div class="avatar-selection">
+                            <input type="radio" name="avatar" value="👤" id="avatar1" checked>
+                            <label for="avatar1" class="avatar-option">👤</label>
+                            
+                            <input type="radio" name="avatar" value="👨‍🍳" id="avatar2">
+                            <label for="avatar2" class="avatar-option">👨‍🍳</label>
+                            
+                            <input type="radio" name="avatar" value="👩‍🍳" id="avatar3">
+                            <label for="avatar3" class="avatar-option">👩‍🍳</label>
+                            
+                            <input type="radio" name="avatar" value="🧑‍🍳" id="avatar4">
+                            <label for="avatar4" class="avatar-option">🧑‍🍳</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <span class="logo-icon">🍳</span>
+                        RecipeFinder
+                    </div>
+                    <p>Discover and share amazing recipes from around the world.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="recipes.html?category=breakfast">Breakfast</a></li>
+                        <li><a href="recipes.html?category=lunch">Lunch</a></li>
+                        <li><a href="recipes.html?category=dinner">Dinner</a></li>
+                        <li><a href="recipes.html?category=dessert">Dessert</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                <ul>
+                    <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                    <li><a href="recipes.html" data-i18n="nav.recipes">Recipes</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">About</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 RecipeFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/login.js"></script>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => {
+                    console.log('SW registered: ', registration);
+                })
+                .catch(registrationError => {
+                    console.log('SW registration failed: ', registrationError);
+                });
+        }
+        // Initialize internationalization
+        document.addEventListener('DOMContentLoaded', function() {
+           // This will automatically run the i18n update
+            if (typeof i18n !== 'undefined') {
+                i18n.updatePage();
+            }
+        });
+    </script>
+</body>
+</html>

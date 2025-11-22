@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E85D2D">
+    <title>Recipe Details - Recipe Finder</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/recipe-detail.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🍳</span>
+                    RecipeFinder
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+                    <li><a href="recipes.html" class="nav-link" data-i18n="nav.recipes">Recipes</a></li>
+                    <li><a href="meal-plan.html" class="nav-link" data-i18n="nav.mealPlanner">Meal Planner</a></li>
+                    <li><a href="submit-recipe.html" class="nav-link" data-i18n="nav.submitRecipe">Submit Recipe</a></li>
+                    <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <button class="btn-icon" id="searchToggle">
+                        <span>🔍</span>
+                    </button>
+                    <button class="btn-icon" id="favoritesToggle">
+                        <span>❤️</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="recipe-detail-page">
+        <div class="container">
+            <!-- Recipe Header -->
+            <section class="recipe-header">
+                <div class="recipe-hero">
+                    <img src="" alt="" id="recipeImage" class="recipe-hero-image">
+                    <div class="recipe-hero-overlay">
+                        <button class="btn-favorite-large" id="favoriteBtn">
+                            <span class="favorite-icon">🤍</span>
+                            <span class="favorite-text">Add to Favorites</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="recipe-info">
+                    <div class="recipe-meta">
+                        <span class="recipe-category" id="recipeCategory">Italian</span>
+                        <span class="recipe-rating">
+                            <span class="stars">★★★★★</span>
+                            <span id="recipeRating">4.8</span>
+                            <span>(<span id="reviewCount">124</span> reviews)</span>
+                        </span>
+                    </div>
+                    
+                    <h1 id="recipeTitle">Classic Spaghetti Carbonara</h1>
+                    <p id="recipeDescription" class="recipe-description">
+                        A creamy Italian pasta dish made with eggs, cheese, pancetta, and black pepper.
+                    </p>
+                    
+                    <div class="recipe-stats">
+                        <div class="stat">
+                            <span class="stat-icon">⏱️</span>
+                            <div>
+                                <div class="stat-value" id="totalTime">35m</div>
+                                <div class="stat-label">Total Time</div>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">👥</span>
+                            <div>
+                                <div class="stat-value">
+                                    <span id="servings">4</span>
+                                    <button class="serving-adjust" data-change="-1">-</button>
+                                    <button class="serving-adjust" data-change="1">+</button>
+                                </div>
+                                <div class="stat-label">Servings</div>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">📊</span>
+                            <div>
+                                <div class="stat-value" id="difficulty">Medium</div>
+                                <div class="stat-label">Difficulty</div>
+                            </div>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-icon">🔥</span>
+                            <div>
+                                <div class="stat-value" id="calories">450</div>
+                                <div class="stat-label">Calories</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="recipe-actions">
+                        <button class="btn btn-primary" id="printBtn">
+                            <span>🖨️</span>
+                            Print Recipe
+                        </button>
+                        <button class="btn btn-outline" id="shareBtn">
+                            <span>📤</span>
+                            Share
+                        </button>
+                        <button class="btn btn-outline" id="addToShopping">
+                            <span>🛒</span>
+                            Add to Shopping List
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Recipe Content -->
+            <div class="recipe-content">
+                <!-- Ingredients Section -->
+                <section class="ingredients-section">
+                    <h2>Ingredients</h2>
+                    <div class="serving-notice">
+                        <span>Adjust servings: </span>
+                        <div class="serving-controls">
+                            <button class="btn-serving" data-serving="2">2</button>
+                            <button class="btn-serving" data-serving="4">4</button>
+                            <button class="btn-serving" data-serving="6">6</button>
+                            <button class="btn-serving" data-serving="8">8</button>
+                        </div>
+                    </div>
+                    <ul class="ingredients-list" id="ingredientsList">
+                        <!-- Ingredients will be populated by JavaScript -->
+                    </ul>
+                </section>
+
+                <!-- Instructions Section -->
+                <section class="instructions-section">
+                    <h2>Instructions</h2>
+                    <div class="instructions-list" id="instructionsList">
+                        <!-- Instructions will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Nutrition Section -->
+                <section class="nutrition-section">
+                    <h2>Nutrition Information</h2>
+                    <div class="nutrition-facts" id="nutritionFacts">
+                        <!-- Nutrition facts will be populated by JavaScript -->
+                    </div>
+                </section>
+
+                <!-- Tags Section -->
+                <section class="tags-section">
+                    <h2>Tags</h2>
+                    <div class="recipe-tags" id="recipeTags">
+                        <!-- Tags will be populated by JavaScript -->
+                    </div>
+                </section>
+            </div>
+
+            <!-- Related Recipes -->
+            <section class="related-recipes">
+                <h2>You Might Also Like</h2>
+                <div class="recipe-grid" id="relatedRecipes">
+                    <!-- Related recipes will be loaded here -->
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Shopping List Modal -->
+    <div id="shoppingModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Shopping List</h3>
+                <button class="modal-close" id="closeShoppingModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="shopping-list" id="shoppingListItems">
+                    <!-- Shopping list items will be added here -->
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-outline" id="printShoppingList">Print List</button>
+                    <button class="btn btn-primary" id="clearShoppingList">Clear List</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <span class="logo-icon">🍳</span>
+                        RecipeFinder
+                    </div>
+                    <p>Discover and share amazing recipes from around the world.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="recipes.html?category=breakfast">Breakfast</a></li>
+                        <li><a href="recipes.html?category=lunch">Lunch</a></li>
+                        <li><a href="recipes.html?category=dinner">Dinner</a></li>
+                        <li><a href="recipes.html?category=dessert">Dessert</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                <ul>
+                    <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                    <li><a href="recipes.html" data-i18n="nav.recipes">Recipes</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">About</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 RecipeFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/components.js"></script>
+    <script src="js/recipe-detail.js"></script>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => {
+                    console.log('SW registered: ', registration);
+                })
+                .catch(registrationError => {
+                    console.log('SW registration failed: ', registrationError);
+                });
+        }
+        // Initialize internationalization
+        document.addEventListener('DOMContentLoaded', function() {
+           // This will automatically run the i18n update
+            if (typeof i18n !== 'undefined') {
+                i18n.updatePage();
+            }
+        });
+    </script>
+</body>
+</html>

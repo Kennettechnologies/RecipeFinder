@@ -1,0 +1,334 @@
+/* Meal Planner Styles */
+
+.meal-plan-page {
+    padding: var(--space-2xl) 0;
+}
+
+.meal-plan-header {
+    text-align: center;
+    margin-bottom: var(--space-3xl);
+}
+
+.meal-plan-header h1 {
+    margin-bottom: var(--space-md);
+}
+
+.plan-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: var(--space-2xl);
+    flex-wrap: wrap;
+    gap: var(--space-lg);
+}
+
+.week-navigation {
+    display: flex;
+    align-items: center;
+    gap: var(--space-lg);
+}
+
+.week-navigation h2 {
+    margin-bottom: 0;
+    min-width: 200px;
+    text-align: center;
+}
+
+.plan-actions {
+    display: flex;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.meal-plan-container {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--space-2xl);
+    margin-bottom: var(--space-3xl);
+}
+
+@media (max-width: 1024px) {
+    .meal-plan-container {
+        grid-template-columns: 1fr;
+    }
+}
+
+.recipes-sidebar {
+    background: var(--color-bg-secondary);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+    height: fit-content;
+    position: sticky;
+    top: 100px;
+}
+
+.recipes-sidebar h3 {
+    margin-bottom: var(--space-lg);
+}
+
+.search-recipes {
+    margin-bottom: var(--space-lg);
+}
+
+.recipes-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-md);
+    max-height: 600px;
+    overflow-y: auto;
+}
+
+.plan-recipe-item {
+    background: var(--color-bg-primary);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--color-border);
+    cursor: grab;
+    transition: all var(--transition-base);
+}
+
+.plan-recipe-item:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.plan-recipe-item:active {
+    cursor: grabbing;
+}
+
+.plan-recipe-item h4 {
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-base);
+}
+
+.recipe-meta-small {
+    display: flex;
+    gap: var(--space-md);
+    font-size: var(--font-size-sm);
+    color: var(--color-text-secondary);
+}
+
+.plan-calendar {
+    background: var(--color-bg-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: 120px repeat(7, 1fr);
+    background: var(--color-secondary);
+    color: white;
+    font-weight: 600;
+}
+
+.time-header,
+.day-header {
+    padding: var(--space-lg);
+    text-align: center;
+    border-right: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.day-header:last-child {
+    border-right: none;
+}
+
+/* Fix calendar layout and scrolling */
+.calendar-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 600px; /* Ensure minimum height */
+}
+
+.time-slot {
+    display: grid;
+    grid-template-columns: 120px repeat(7, 1fr);
+    border-bottom: 1px solid var(--color-border);
+    min-height: 200px; /* Increased minimum height for each time slot */
+}
+
+.time-slot:last-child {
+    border-bottom: none;
+}
+
+.day-cell {
+    min-height: 200px; /* Match time slot height */
+    padding: var(--space-md);
+    border-right: 1px solid var(--color-border);
+    position: relative;
+    transition: background-color var(--transition-base);
+    overflow-y: auto; /* Enable vertical scrolling */
+    max-height: 200px; /* Set max height for scrolling */
+}
+
+.day-cell:last-child {
+    border-right: none;
+}
+
+.day-cell.empty {
+    background: var(--color-bg-secondary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.day-cell.empty::before {
+    content: 'Drop recipe here';
+    color: var(--color-text-light);
+    font-size: var(--font-size-sm);
+    text-align: center;
+    padding: var(--space-md);
+}
+
+.day-cell.drag-over {
+    background: var(--color-primary-light);
+    border: 2px dashed var(--color-primary);
+}
+
+/* Meal card styles with better spacing */
+.meal-card {
+    background: white;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md);
+    box-shadow: var(--shadow-sm);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    margin-bottom: var(--space-sm);
+    min-height: 120px; /* Ensure minimum card height */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.meal-card:hover {
+    box-shadow: var(--shadow-md);
+    transform: translateY(-2px);
+}
+
+.meal-card h4 {
+    margin-bottom: var(--space-xs);
+    font-size: var(--font-size-sm);
+    line-height: 1.3;
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* Limit to 2 lines */
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+.meal-card-meta {
+    display: flex;
+    gap: var(--space-sm);
+    font-size: var(--font-size-xs);
+    color: var(--color-text-secondary);
+    margin-bottom: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+.meal-card-actions {
+    display: flex;
+    gap: var(--space-xs);
+    margin-top: auto; /* Push actions to bottom */
+}
+
+.meal-card-btn {
+    padding: var(--space-xs) var(--space-sm);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-bg-secondary);
+    font-size: var(--font-size-xs);
+    cursor: pointer;
+    transition: all var(--transition-base);
+    white-space: nowrap;
+}
+
+.meal-card-btn:hover {
+    background: var(--color-primary);
+    color: white;
+    border-color: var(--color-primary);
+}
+
+/* Custom scrollbar for day cells */
+.day-cell::-webkit-scrollbar {
+    width: 6px;
+}
+
+.day-cell::-webkit-scrollbar-track {
+    background: var(--color-bg-secondary);
+    border-radius: var(--radius-full);
+}
+
+.day-cell::-webkit-scrollbar-thumb {
+    background: var(--color-border);
+    border-radius: var(--radius-full);
+}
+
+.day-cell::-webkit-scrollbar-thumb:hover {
+    background: var(--color-text-light);
+}
+
+/* Ensure the calendar container has proper height */
+.plan-calendar {
+    background: var(--color-bg-primary);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+    min-height: 700px; /* Ensure calendar has minimum height */
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+    .time-slot {
+        min-height: 180px;
+    }
+    
+    .day-cell {
+        min-height: 180px;
+        max-height: 180px;
+    }
+    
+    .meal-card {
+        min-height: 110px;
+        padding: var(--space-sm);
+    }
+}
+
+@media (max-width: 768px) {
+    .calendar-header {
+        grid-template-columns: 80px repeat(7, 1fr);
+        font-size: var(--font-size-sm);
+    }
+    
+    .time-slot {
+        grid-template-columns: 80px repeat(7, 1fr);
+        min-height: 150px;
+    }
+    
+    .time-label {
+        padding: var(--space-md);
+        font-size: var(--font-size-sm);
+    }
+    
+    .day-cell {
+        min-height: 150px;
+        max-height: 150px;
+        padding: var(--space-sm);
+    }
+    
+    .meal-card {
+        min-height: 100px;
+    }
+    
+    .meal-card h4 {
+        font-size: var(--font-size-xs);
+    }
+    
+    .meal-card-meta {
+        font-size: var(--font-size-xs);
+    }
+}

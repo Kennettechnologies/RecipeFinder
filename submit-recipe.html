@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#E85D2D">
+    <title>Submit Recipe - Recipe Finder</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/submit-recipe.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-content">
+                <a href="index.html" class="logo">
+                    <span class="logo-icon">🥣</span>
+                    RecipeFinder
+                </a>
+                
+                <ul class="nav-links">
+                    <li><a href="index.html" class="nav-link" data-i18n="nav.home">Home</a></li>
+                    <li><a href="recipes.html" class="nav-link" data-i18n="nav.recipes">Recipes</a></li>
+                    <li><a href="meal-plan.html" class="nav-link" data-i18n="nav.mealPlanner">Meal Planner</a></li>
+                    <li><a href="submit-recipe.html" class="nav-link active" data-i18n="nav.submitRecipe">Submit Recipe</a></li>
+                    <li><a href="about.html" class="nav-link" data-i18n="nav.about">About</a></li>
+                </ul>
+
+                <div class="nav-actions">
+                    <a href="login.html" class="btn btn-outline" id="loginBtn">Login</a>
+                    <div class="user-menu" id="userMenu" style="display: none;">
+                        <button class="user-avatar" id="userAvatar">👤</button>
+                        <span id="userName">User</span>
+                        <div class="user-dropdown">
+                            <a href="profile.html" class="dropdown-item">Profile</a>
+                            <a href="meal-plan.html" class="dropdown-item">Meal Planner</a>
+                            <a href="my-recipes.html" class="dropdown-item">My Recipes</a>
+                            <button class="dropdown-item" id="logoutBtn">Logout</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="submit-recipe-page">
+        <div class="container">
+            <div class="submit-recipe-header">
+                <h1>Share Your Recipe</h1>
+                <p>Contribute to our community by sharing your delicious recipes</p>
+            </div>
+
+            <form id="recipeForm" class="recipe-form">
+                <div class="form-section">
+                    <h2>Basic Information</h2>
+                    
+                    <div class="form-group">
+                        <label for="recipeName">Recipe Name *</label>
+                        <input type="text" id="recipeName" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="recipeDescription">Description *</label>
+                        <textarea id="recipeDescription" rows="3" required></textarea>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="prepTime">Prep Time (minutes) *</label>
+                            <input type="number" id="prepTime" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cookTime">Cook Time (minutes) *</label>
+                            <input type="number" id="cookTime" min="0" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="servings">Servings *</label>
+                            <input type="number" id="servings" min="1" required>
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="difficulty">Difficulty *</label>
+                            <select id="difficulty" required>
+                                <option value="">Select difficulty</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="cuisine">Cuisine</label>
+                            <input type="text" id="cuisine">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Ingredients</h2>
+                    <div id="ingredientsContainer">
+                        <div class="ingredient-item">
+                            <input type="text" class="ingredient-amount" placeholder="Amount" required>
+                            <input type="text" class="ingredient-unit" placeholder="Unit" required>
+                            <input type="text" class="ingredient-name" placeholder="Ingredient name" required>
+                            <input type="text" class="ingredient-notes" placeholder="Notes (optional)">
+                            <button type="button" class="btn-remove-ingredient">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-outline" id="addIngredient">Add Another Ingredient</button>
+                </div>
+
+                <div class="form-section">
+                    <h2>Instructions</h2>
+                    <div id="instructionsContainer">
+                        <div class="instruction-item">
+                            <textarea class="instruction-text" placeholder="Describe this step..." required></textarea>
+                            <input type="number" class="instruction-duration" placeholder="Duration (minutes, optional)">
+                            <button type="button" class="btn-remove-instruction">Remove</button>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-outline" id="addInstruction">Add Another Step</button>
+                </div>
+
+                <div class="form-section">
+                    <h2>Tags & Categories</h2>
+                    <div class="form-group">
+                        <label for="recipeTags">Tags (comma separated)</label>
+                        <input type="text" id="recipeTags" placeholder="e.g., quick, healthy, vegetarian">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Meal Types</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="mealTypes" value="breakfast"> Breakfast</label>
+                            <label><input type="checkbox" name="mealTypes" value="lunch"> Lunch</label>
+                            <label><input type="checkbox" name="mealTypes" value="dinner"> Dinner</label>
+                            <label><input type="checkbox" name="mealTypes" value="dessert"> Dessert</label>
+                            <label><input type="checkbox" name="mealTypes" value="snack"> Snack</label>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Dietary Information</label>
+                        <div class="checkbox-group">
+                            <label><input type="checkbox" name="dietary" value="vegetarian"> Vegetarian</label>
+                            <label><input type="checkbox" name="dietary" value="vegan"> Vegan</label>
+                            <label><input type="checkbox" name="dietary" value="gluten-free"> Gluten Free</label>
+                            <label><input type="checkbox" name="dietary" value="dairy-free"> Dairy Free</label>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h2>Nutrition Information (per serving)</h2>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="calories">Calories</label>
+                            <input type="number" id="calories" min="0">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="protein">Protein (g)</label>
+                            <input type="number" id="protein" min="0" step="0.1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="carbs">Carbohydrates (g)</label>
+                            <input type="number" id="carbs" min="0" step="0.1">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="fat">Fat (g)</label>
+                            <input type="number" id="fat" min="0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn btn-outline" id="previewBtn">Preview Recipe</button>
+                    <button type="submit" class="btn btn-primary">Submit Recipe</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <!-- Preview Modal -->
+    <div id="previewModal" class="modal">
+        <div class="modal-content large">
+            <div class="modal-header">
+                <h3>Recipe Preview</h3>
+                <button class="modal-close" id="closePreviewModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="recipePreview">
+                    <!-- Preview will be generated here -->
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="editRecipe">Edit Recipe</button>
+                <button class="btn btn-primary" id="confirmSubmit">Submit Recipe</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="logo">
+                        <span class="logo-icon">🥣</span>
+                        RecipeFinder
+                    </div>
+                    <p>Discover and share amazing recipes from around the world.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="recipes.html">All Recipes</a></li>
+                        <li><a href="submit-recipe.html">Submit Recipe</a></li>
+                        <li><a href="about.html">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Categories</h4>
+                    <ul>
+                        <li><a href="recipes.html?category=breakfast">Breakfast</a></li>
+                        <li><a href="recipes.html?category=lunch">Lunch</a></li>
+                        <li><a href="recipes.html?category=dinner">Dinner</a></li>
+                        <li><a href="recipes.html?category=dessert">Dessert</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-section">
+                <h4 data-i18n="footer.quickLinks">Quick Links</h4>
+                <ul>
+                    <li><a href="index.html" data-i18n="nav.home">Home</a></li>
+                    <li><a href="recipes.html" data-i18n="nav.recipes">Recipes</a></li>
+                    <li><a href="about.html" data-i18n="nav.about">About</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 RecipeFinder. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/utils.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/submit-recipe.js"></script>
+    <script>
+        // Register service worker
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('/sw.js')
+                .then(registration => {
+                    console.log('SW registered: ', registration);
+                })
+                .catch(registrationError => {
+                    console.log('SW registration failed: ', registrationError);
+                });
+        }
+        // Initialize internationalization
+        document.addEventListener('DOMContentLoaded', function() {
+           // This will automatically run the i18n update
+            if (typeof i18n !== 'undefined') {
+                i18n.updatePage();
+            }
+        });
+    </script>
+</body>
+</html>
